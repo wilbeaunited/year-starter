@@ -113,7 +113,7 @@ dl{margin:26px 0 0;border-top:1px solid var(--line)}dl div{display:grid;grid-tem
 .f input[readonly]{background:#120b24;border-style:dashed;color:var(--mute)}
 #inv{position:fixed;inset:0;z-index:30;background:rgba(6,4,13,.86);display:grid;place-items:center;padding:16px;overflow:auto}#inv .bx{width:100%;max-width:400px;background:#fff;color:#2b1d4d;border-radius:26px;padding:22px 22px 14px;text-align:center;outline:0}#inv img{height:150px;width:auto}#inv h2{font:400 30px/1.12 var(--fun);margin:8px 0 10px;color:#5b1fc0;text-wrap:balance}#inv p{margin:0 0 14px;line-height:1.5}#inv .btn{width:100%}#inv .link{color:#5a4d78;margin-top:4px}
 .pals{background:rgba(20,13,38,.95);border:1px solid var(--yellow);border-radius:18px;padding:16px 18px;margin:0 0 18px;text-align:left}.pals b{color:var(--yellow)}#bye .pals p{color:var(--ink);margin:0 0 12px;font-size:15.5px;line-height:1.5}.pals button{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--yellow);background:none;color:var(--yellow);font-weight:700;cursor:pointer}
-.hp{position:absolute;left:-9999px}#send{width:100%;font-size:18px;padding:18px;margin-top:8px}
+#payCard{scroll-margin-top:12px}.hp{position:absolute;left:-9999px}#send{width:100%;font-size:18px;padding:18px;margin-top:8px}
 .msg{border-radius:12px;padding:16px 18px;margin-top:18px;background:#5b1022;font-weight:600}
 #saved{width:100%;max-width:420px;padding:13px 20px;flex:none}#bye{text-align:center;max-width:360px}#bye img{height:270px;width:auto;filter:drop-shadow(0 0 34px rgba(255,92,192,.45));animation:bob 4s ease-in-out infinite}#bye h2{font-size:40px;margin:16px 0 10px;outline:0;overflow-wrap:anywhere}#bye p{color:var(--mute);margin-bottom:22px}#bye .link{display:block;margin:8px auto 0}
 #done{min-height:100vh;min-height:100svh;padding:12px;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;outline:0}
@@ -214,7 +214,9 @@ footer{padding:40px 0 60px;text-align:center;color:var(--mute)}footer b{color:va
   <p class="clock" id="clock" role="status" hidden></p>
   <div class="err" id="e-seat" role="alert" hidden></div></div>
 
-  <div class="card"><h2>Send your payment</h2>
+  <div id="nextBox"><div class="msg" id="e-next" role="alert" style="margin:18px 0 0" hidden></div><button class="btn" id="toPay" type="button" style="width:100%;margin-top:22px">Continue to payment</button></div>
+  <div id="payWrap" hidden>
+  <div class="card" id="payCard"><h2 tabindex="-1" style="outline:0">Send your payment</h2>
   <div class="giftbox"><div class="gt"><div><h3>Yuni-Fund</h3><p class="pot">Our Pot of Gold 🌈</p><p>Rainbows are free. Events, sadly, are not. Toss in a little gold?<br>No pressure. Yuni loves you either way.</p></div><img data-y="THANK" alt="Yuni holding a big rainbow heart, saying Thank you!" width="332" height="460"></div>
   <div class="amts" id="amts" role="group" aria-label="Donation amount"><button type="button" data-g="0" aria-pressed="true">Skip</button><button type="button" data-g="50" aria-pressed="false">₱50</button><button type="button" data-g="100" aria-pressed="false">₱100</button><button type="button" data-g="200" aria-pressed="false">₱200</button><button type="button" data-g="500" aria-pressed="false">₱500</button><button type="button" data-g="x" aria-pressed="false">Other</button></div>
   <div class="f" id="otherF" hidden><label for="other">Your amount in pesos</label><input type="text" id="other" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="150" aria-describedby="otherN"><small id="otherN">Amounts in 50s, like ₱150 or ₱250, help our little team keep the pot neatly counted. Thank you! 💛</small></div><div class="err" id="e-gift" hidden></div></div>
@@ -235,7 +237,7 @@ footer{padding:40px 0 60px;text-align:center;color:var(--mute)}footer b{color:va
   <div class="err" id="e-ck" hidden></div>
   <button class="btn" id="send" type="submit">Send my registration</button>
   <div class="msg" id="fail" role="alert" hidden></div></div>
-  </div>
+  </div></div>
   </form>
 </div></section>
 </main>
@@ -330,7 +332,7 @@ const make=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=
 function member(i,box){const lead=!i,m=MB[i]=MB[i]||{k:"",rec:null,own:false};box.replaceChildren();
  box.append(make("span","lb",lead?"Are you an official Yuni?":"Is this person an official Yuni?"));
  const yn=make("div","yn");yn.setAttribute("role","group");yn.setAttribute("aria-label",lead?"Are you an official Yuni?":`Is person ${i+1} an official Yuni?`);
- [["id","Yes, with ID"],["forgot",lead?"Forgot my ID":"Forgot the ID"],["no","Not yet"]].forEach(([k,t])=>{const b=make("button","",t);b.type="button";b.setAttribute("aria-pressed",m.k===k);b.onclick=()=>{if(m.k===k)return;if(m.rec)wipe(i);m.k=k;m.rec=null;m.own=false;member(i,box);const f=box.querySelector("input");if(f)f.focus({preventScroll:true})};yn.append(b)});box.append(yn);
+ [["id","Yes, with ID"],["forgot",lead?"Forgot my ID":"Forgot the ID"],["no","Not yet"]].forEach(([k,t])=>{const b=make("button","",t);b.type="button";b.setAttribute("aria-pressed",m.k===k);b.onclick=()=>{if(m.k===k)return;if(m.rec)wipe(i);m.k=k;m.rec=null;m.own=false;openPay(false);member(i,box);const f=box.querySelector("input");if(f)f.focus({preventScroll:true})};yn.append(b)});box.append(yn);
  if(m.k==="id"&&!m.rec){const d=make("div","idb"),two=make("div","two"),mk=(l,ph,max,id)=>{const f=make("div","f"),la=make("label","",l),n=make("input");n.type="text";n.placeholder=ph;n.maxLength=max;n.autocomplete="off";n.id=`${id}m${i}`;la.htmlFor=n.id;f.append(la);if(id==="y"){n.inputMode="numeric";const w=make("div","idp");w.append(make("span","","YUNI-"),n);f.append(w)}else{n.setAttribute("autocapitalize","none");f.append(n)}two.append(f);return n},a=mk("Yuni ID","0001",9,"y"),z=mk("Instagram","@username",40,"g");
   const hint=make("small","soft",PREVIEW?`Preview: try ${lead?"2 and @mariaforwilbea":"3 and @jocruz"}.`:lead?"Use the Instagram username in your membership.":"Use the Instagram username in their membership.");hint.style.cssText="display:block;margin:0 0 12px;font-size:14px";
   const go=make("button","btn",lead?"Fill in my details":"Find them");go.type="button";const er=make("div","err");er.hidden=true;er.setAttribute("role","alert");d.append(two,hint,go,er);box.append(d);
@@ -386,9 +388,9 @@ function near(){const a=Math.floor(gift/50)*50,b=a+50;show("gift",`So close! Cou
 $("other").onchange=()=>{if(gift%50)near()};
 
 function pay(){$("qrImg").src=QR[bank];$("qrImg").alt=`${bank} QR code for WB United`;$("qrDl").href=QR[bank];$("qrDl").download=`WB United ${bank} QR.png`;document.querySelectorAll("#banks button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.b===bank))}
-function people(d){gq=Math.min(5,Math.max(2,gq+d));qty=grp?gq:1;$("qty").textContent=gq;$("minus").disabled=gq===2;$("plus").disabled=gq===5;const c=$("comp");while(c.children.length>gq-1)c.lastChild.remove();
+function people(d){if(d)openPay(false);gq=Math.min(5,Math.max(2,gq+d));qty=grp?gq:1;$("qty").textContent=gq;$("minus").disabled=gq===2;$("plus").disabled=gq===5;const c=$("comp");while(c.children.length>gq-1)c.lastChild.remove();
  while(c.children.length<gq-1){const i=c.children.length+2,f=document.createElement("div");f.className="mate";f.innerHTML=`<h3 style="font-size:26px;margin-bottom:12px">Person ${i}</h3><div class="mb"></div><div class="f" hidden><label for="p${i}">Full name of person ${i}</label><input type="text" id="p${i}" maxlength="80" autocomplete="off"></div><div class="mini" role="group" aria-label="Ticket for person ${i}">`+["BS","NE","BOTH"].map(o=>`<button type="button" data-o="${o}" style="--bk:${BG[o]}">${SHORT[o]}<span></span></button>`).join("")+"</div>";c.append(f);MB[i-1]=null;member(i-1,f.querySelector(".mb"))}calc()}
-function party(g){grp=g;document.querySelectorAll("#who button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.w==="group")===g));$("many").hidden=$("grpCard").hidden=$("grpTip").hidden=!g;people(0);paint()}
+function party(g){if(g!==grp)openPay(false);grp=g;document.querySelectorAll("#who button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.w==="group")===g));$("many").hidden=$("grpCard").hidden=$("grpTip").hidden=!g;people(0);paint()}
 $("who").onclick=e=>{const b=e.target.closest("button");if(b)party(b.dataset.w==="group")};
 $("comp").onclick=e=>{const b=e.target.closest(".mini button");if(b){const m=b.closest(".mate");m.dataset.o=b.dataset.o;m.dataset.own=1;const x=m.querySelector(".mini+.err");if(x)x.remove();calc()}};
 $("comp").addEventListener("input",calc);$("name").addEventListener("input",calc);
@@ -429,7 +431,9 @@ function goJoin(){if(PREVIEW){pop("LOVE","This opens the membership form",`With 
  try{sessionStorage.setItem("yuni-from-era",JSON.stringify(FORM.reduce((o,k)=>(o[k]=AFTER.d[k],o),{})))}catch(e){}location.href=JOIN}
 $("inv").onkeydown=e=>{if(e.key==="Escape")shut()};
 $("palsB").onclick=async()=>{const b=$("palsB");try{await navigator.clipboard.writeText(JOIN);b.textContent="Copied! Now send it to them"}catch(e){b.textContent=JOIN.replace("https://","").replace(/\/$/,"")}};$("again").onclick=()=>proofView(true);$("home").onclick=()=>{try{sessionStorage.setItem("era","1")}catch(e){}history.replaceState(null,"",location.pathname+location.search);location.reload()};
-$("form").onsubmit=async ev=>{ev.preventDefault();if(busy)return;$("fail").hidden=true;let first=null;const mark=x=>first=first||x,v=i=>$(i).value.trim();
+/* details first, then payment */
+let payOn=false;function openPay(on){payOn=on;$("payWrap").hidden=!on;$("nextBox").hidden=on;$("e-next").hidden=true}
+function details(mark){const v=i=>$(i).value.trim();
  if(!opt()){show("opt","Choose one option to continue.");mark($("tix"))}
  const lk=MB[0]&&MB[0].rec;const noK=i=>{const box=i?mates()[i-1].querySelector(".mb"):$("meBox"),m=MB[i];if(m.k&&(m.k!=="id"||m.rec))return false;let x=box.querySelector(":scope>.err");if(!x){x=make("div","err");x.style.margin="-8px 0 20px";box.append(x)}x.textContent=m.k?"Tap the button above to find the record, or choose another option.":"Choose one.";mark(box);return true};
  if(noK(0)){}else{
@@ -442,9 +446,16 @@ $("form").onsubmit=async ev=>{ev.preventDefault();if(busy)return;$("fail").hidde
  if(qty>1){const d=x=>x.replace(/\D/g,"").slice(-10);
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("bEmail")))mark(bad("bEmail","Enter a working backup email."));else if(v("bEmail").toLowerCase()===v("email").toLowerCase())mark(bad("bEmail","Use a different email from yours."));
   if(v("bMobile").replace(/\D/g,"").length<10)mark(bad("bMobile","Enter a complete backup number."));else if(d(v("bMobile"))===d(v("mobile")))mark(bad("bMobile","Use a different number from yours."))}
+ if(seatsOn()&&watching().some(g=>!PK[g.i])){say2("Choose a seat for everyone who’s watching the movie.");mark($("seatCard"))}}
+const jump=e=>{e.scrollIntoView({block:"center"});if(e.focus)e.focus({preventScroll:true})};
+function next(){let first=null;details(x=>first=first||x);const o=over();$("e-next").textContent=o;$("e-next").hidden=!o;if(first)return jump(first);if(o)return jump($("e-next"));
+ openPay(true);$("payCard").scrollIntoView({block:"start"});$("payCard").querySelector("h2").focus({preventScroll:true})}
+$("toPay").onclick=next;
+$("form").onsubmit=async ev=>{ev.preventDefault();if(busy)return;$("fail").hidden=true;let first=null;const mark=x=>first=first||x,v=i=>$(i).value.trim();
+ if(!payOn){next();return}
+ details(mark);
  if(!$("otherF").hidden&&gift<1){show("gift","Type an amount, or choose Skip.");mark($("amts"))}else if(gift%50){near();mark($("other"))}
  if(over())mark($("slots"));
- if(seatsOn()&&watching().some(g=>!PK[g.i])){say2("Choose a seat for everyone who’s watching the movie.");mark($("seatCard"))}
  if(!proof){show("proof","Add a screenshot of your receipt.");mark($("up"))}
  if(!ticked()){show("ck","Tick all the boxes to continue.");mark($("c1").parentNode)}else clear("ck");
  if(first){first.scrollIntoView({block:"center"});if(first.focus)first.focus({preventScroll:true});return}
