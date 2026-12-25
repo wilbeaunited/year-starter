@@ -256,7 +256,7 @@ footer{padding:40px 0 60px;text-align:center;color:var(--mute)}footer b{color:va
 
 <script>
 /* ===== PASTE YOUR WEB APP LINK BETWEEN THE QUOTES BELOW ===== */
-const WEB_APP_LINK = "";
+const WEB_APP_LINK = "https://script.google.com/macros/s/AKfycby67_SUGjyBcK1fh32_0mn-J2-ghLaXXS0OPGXNxE6zXYWnGvxzlsrqOFKNZy7k0WUQsg/exec";
 /* ============================================================ */
 
 let S={open:false,prices:{NE:1000,BS:650,BOTH:1500},full:{NE:false,BS:false,BOTH:false},
@@ -453,7 +453,7 @@ $("form").onsubmit=async ev=>{ev.preventDefault();if(busy)return;$("fail").hidde
  try{let r;if(PREVIEW){await new Promise(x=>setTimeout(x,500));r={ok:true,code:"PREVIEW",join:true,ids:MB.slice(0,qty).map((m,i)=>m.rec?m.rec.no:m.k==="forgot"?(i?"check":"YUNI-0002"):"")}}else r=await(await fetch(WEB_APP_LINK,{method:"POST",body:JSON.stringify(data)})).json();
   if(!r.ok&&r.reseat){taken=new Set(r.taken);if(!lost())PK={};seats();$("seatCard").scrollIntoView({block:"start"})}
   if(!r.ok)throw Object.assign(new Error(r.error),{known:true});
-  data.ids=r.ids;AFTER={on:!!r.join,d:data,lead:data.members[0].k==="no"&&!(r.ids||[])[0],pals:data.guests.filter((g,i)=>i&&data.members[i].k==="no"&&!(r.ids||[])[i]).map(g=>g.name)};finish(data,r.code);$("main").hidden=true;$("done").hidden=false;document.querySelector("footer").hidden=true;$("note").hidden=true;fit();scrollTo(0,0);$("done").focus()
+  data.ids=r.ids;AFTER={on:!!r.join,d:data,lead:data.members[0].k==="no"&&!(r.ids||[])[0]&&r.invite!==false,pals:data.guests.filter((g,i)=>i&&data.members[i].k==="no"&&!(r.ids||[])[i]).map(g=>g.name)};finish(data,r.code);$("main").hidden=true;$("done").hidden=false;document.querySelector("footer").hidden=true;$("note").hidden=true;fit();scrollTo(0,0);$("done").focus()
  }catch(x){$("fail").textContent=x.known?x.message:"Your registration wasn’t confirmed. Check your internet, then press the button again. Don’t send another payment.";$("fail").hidden=false}
  busy=false;$("send").disabled=false;$("send").textContent="Send my registration"};
 if(DEMO&&PREVIEW){const R="ABCDEF".split("");S.seats={map:R.map(a=>[1,2,3,4,0,5,6,7,8].map(n=>n?a+n:"")),taken:["C3","C4","C5","D4","D5","D6","E1","E2","B7"]};taken=new Set(S.seats.taken)}
