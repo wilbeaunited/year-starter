@@ -104,6 +104,15 @@ dl{margin:26px 0 0;border-top:1px solid var(--line)}dl div{display:grid;grid-tem
 #backup h3{font-size:28px;margin-bottom:6px}
 .giftbox{background:linear-gradient(135deg,#ffd400,#ffb300);color:#2b1a00;border-radius:16px;padding:18px 18px 20px;margin-bottom:24px}.gt{display:grid;grid-template-columns:1fr 112px;gap:10px;align-items:center;margin-bottom:12px}.gt img{width:112px;height:auto}.giftbox h3{font-size:30px}.giftbox p{margin:0 0 10px}.giftbox .pot{font-weight:700;margin-bottom:8px}.amts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.amts button{min-height:48px;border-radius:12px;border:2px solid rgba(70,40,0,.4);background:rgba(255,255,255,.6);font-weight:600;cursor:pointer;padding:0 4px}.amts button[aria-pressed=true]{background:#2b1a00;border-color:#2b1a00;color:#ffd400}.giftbox .f{margin:14px 0 0}.giftbox .err{color:#8c0f24}.giftbox input{color:#fff}.giftbox .f small{color:#4a3000;font-size:14.5px}
 .rules{border:2px solid var(--yellow);border-radius:14px;padding:18px 18px 14px;margin:0 0 24px}.rules h3{font-size:28px;color:var(--yellow);margin-bottom:6px}.rules p{margin:0 0 8px}.rules ul{margin:0;padding-left:20px}.rules li{margin-bottom:6px}.rules li:first-child{font-weight:700}
+.yn{display:grid;grid-template-columns:1fr 1.12fr .8fr;gap:7px;margin:0 0 20px}.yn button{min-height:44px;border-radius:12px;border:1px solid #6c608c;background:var(--field);cursor:pointer;font-weight:600;font-size:min(3.65vw,15px);padding:6px 2px;text-align:center;line-height:1.25;white-space:nowrap}.yn button[aria-pressed=true]{border-color:var(--yellow);background:linear-gradient(100deg,#5b1fc0,#b8127c);box-shadow:0 0 0 1px var(--yellow)}
+.duo{display:grid;grid-template-columns:1.32fr 1fr;gap:10px;align-items:start}.duo .f input{padding:0 11px}.duo label{white-space:nowrap}
+.idp{display:flex;align-items:center;height:52px;border:1px solid #6c608c;border-radius:12px;background:var(--field);overflow:hidden}.idp span{flex:none;padding:0 0 0 11px;font-weight:700;color:var(--yellow)}.idb .idp input{flex:1;width:0;border:0!important;height:50px;padding:0 6px 0 3px;background:none}.idp:focus-within{outline:3px solid var(--pink);outline-offset:3px}.idp input:focus-visible{outline:0}
+.idb{background:#07040f;border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;margin:0 0 20px}.idb .two{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;align-items:start}.idb .f{margin:0 0 12px}.idb .f small{font-size:13px}.idb .btn{width:100%;padding:12px 18px;font-size:16px}.idb .err{margin:10px 0 0}
+@media(max-width:370px){.idb .two{grid-template-columns:1fr;gap:0}}
+.found{background:#fff;color:#2b1d4d;border-radius:14px;padding:12px 16px;margin:0 0 18px;line-height:1.45}.found b{display:block;font:400 22px/1.2 var(--fun)}.found button{text-align:left;background:none;border:0;padding:6px 0 0;color:#5b1fc0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:600}
+.f input[readonly]{background:#120b24;border-style:dashed;color:var(--mute)}
+#inv{position:fixed;inset:0;z-index:30;background:rgba(6,4,13,.86);display:grid;place-items:center;padding:16px;overflow:auto}#inv .bx{width:100%;max-width:400px;background:#fff;color:#2b1d4d;border-radius:26px;padding:22px 22px 14px;text-align:center;outline:0}#inv img{height:150px;width:auto}#inv h2{font:400 30px/1.12 var(--fun);margin:8px 0 10px;color:#5b1fc0;text-wrap:balance}#inv p{margin:0 0 14px;line-height:1.5}#inv .btn{width:100%}#inv .link{color:#5a4d78;margin-top:4px}
+.pals{background:rgba(20,13,38,.95);border:1px solid var(--yellow);border-radius:18px;padding:16px 18px;margin:0 0 18px;text-align:left}.pals b{color:var(--yellow)}#bye .pals p{color:var(--ink);margin:0 0 12px;font-size:15.5px;line-height:1.5}.pals button{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--yellow);background:none;color:var(--yellow);font-weight:700;cursor:pointer}
 .hp{position:absolute;left:-9999px}#send{width:100%;font-size:18px;padding:18px;margin-top:8px}
 .msg{border-radius:12px;padding:16px 18px;margin-top:18px;background:#5b1022;font-weight:600}
 #saved{width:100%;max-width:420px;padding:13px 20px;flex:none}#bye{text-align:center;max-width:360px}#bye img{height:270px;width:auto;filter:drop-shadow(0 0 34px rgba(255,92,192,.45));animation:bob 4s ease-in-out infinite}#bye h2{font-size:40px;margin:16px 0 10px;outline:0;overflow-wrap:anywhere}#bye p{color:var(--mute);margin-bottom:22px}#bye .link{display:block;margin:8px auto 0}
@@ -179,13 +188,14 @@ footer{padding:40px 0 60px;text-align:center;color:var(--mute)}footer b{color:va
   <div id="closed" class="card" hidden><h2 id="closedH">Registration opens soon</h2><p id="closedMsg" style="margin:0"></p></div>
 
   <div id="open" hidden>
-  <div class="card"><h2>About you</h2>
-  <div class="f"><label for="name">Full name</label><input type="text" id="name" autocomplete="name" maxlength="80"><small>As shown on your ID</small></div>
-  <div class="f"><label for="nick">Your Yuni name</label><input type="text" id="nick" maxlength="24" placeholder="Nickname"><small id="nickPrev">This is how we’ll greet you.</small></div>
-  <div class="f"><label for="email">Email</label><input type="email" id="email" autocomplete="email" maxlength="120"><small>We’ll send your confirmation here.</small></div>
-  <div class="f"><label for="mobile">Mobile number</label><input type="tel" id="mobile" autocomplete="tel" maxlength="20" placeholder="0917 123 4567"></div>
+  <div class="card" id="meCard"><h2>About you</h2>
+  <div id="meBox"></div><div id="meF" hidden>
+  <div class="duo"><div class="f"><label for="name">Full name</label><input type="text" id="name" autocomplete="name" maxlength="80"><small>As shown on your ID</small></div>
+  <div class="f"><label for="nick">Yuni name</label><input type="text" id="nick" maxlength="24" placeholder="Nickname"><small id="nickPrev">Our greeting for you</small></div></div>
+  <div class="duo"><div class="f"><label for="email">Email</label><input type="email" id="email" autocomplete="email" maxlength="120"><small>For your confirmation</small></div>
+  <div class="f"><label for="mobile">Mobile</label><input type="tel" id="mobile" autocomplete="tel" maxlength="20" placeholder="0917 123 4567"></div></div>
   <div class="f"><label for="ig">Instagram handle</label><input type="text" id="ig" maxlength="40" placeholder="@yourhandle" autocapitalize="none"></div>
-  <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div></div>
+  <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div></div></div>
 
   <div class="card" id="grpCard" hidden><h2>Your Yuni-bearkada</h2>
   <p class="soft">We’ve set everyone to <b id="sameT"></b>, just like you. Going for something different? Just tap their ticket.</p>
@@ -238,13 +248,15 @@ footer{padding:40px 0 60px;text-align:center;color:var(--mute)}footer b{color:va
 <button class="btn" id="saved" type="button">I took a screenshot</button>
 <div id="bye" hidden><img data-y="LOVE" alt="Yuni holding a rainbow heart, saying Love you!" width="332" height="460">
   <h2 id="byeH" tabindex="-1"></h2><p>Keep your screenshot safe. We’ll email you once we verify your payment.</p>
+  <div class="pals" id="pals" hidden><p id="palsT"></p><button type="button" id="palsB">Copy the membership link</button></div>
   <button class="btn" id="home" type="button">Back to the invitation</button><button class="link" id="again" type="button">Show my proof again</button></div>
 </section>
+<div id="inv" hidden><div class="bx" role="dialog" aria-modal="true" aria-labelledby="invH" tabindex="-1"><img id="invI" alt=""><h2 id="invH"></h2><p id="invT"></p><button class="btn" id="invY" type="button"></button><button class="link" id="invN" type="button"></button></div></div>
 <footer><div class="wrap"><p><b>In the Yuni-verse, every fan is family.</b></p><p>Questions? Email <a href="mailto:wilbeaunited@gmail.com">wilbeaunited@gmail.com</a> or message <a href="https://instagram.com/wilbeaunited">@wilbeaunited</a> on Instagram.</p></div></footer>
 
 <script>
 /* ===== PASTE YOUR WEB APP LINK BETWEEN THE QUOTES BELOW ===== */
-const WEB_APP_LINK = "https://script.google.com/macros/s/AKfycby67_SUGjyBcK1fh32_0mn-J2-ghLaXXS0OPGXNxE6zXYWnGvxzlsrqOFKNZy7k0WUQsg/exec";
+const WEB_APP_LINK = "";
 /* ============================================================ */
 
 let S={open:false,prices:{NE:1000,BS:650,BOTH:1500},full:{NE:false,BS:false,BOTH:false},
@@ -310,9 +322,34 @@ const opt=()=>(document.querySelector("[name=opt]:checked")||{}).value;
 const BG={NE:"linear-gradient(100deg,#5b1fc0,#b8127c)",BS:"linear-gradient(100deg,#3a040b,#9c121b)",BOTH:"linear-gradient(100deg,#0f4f9f,#0c7466 60%,#8a5a00)"};
 const mates=()=>grp?[...$("comp").children]:[],SHORT={BS:"Movie",NE:"Party",BOTH:"Both"};
 const DEMO=false;
+/* members: with an ID the details come from the membership records, partly hidden */
+const JOIN="https://wilbeaunited.github.io/join-the-yuniverse/",MB=[],FORM=["name","nick","email","mobile","ig"];
+const DEMOS={2:["mariaforwilbea",{no:"YUNI-0002",name:"Maria S•••",nick:"Ana",email:"m•••@gmail.com",mobile:"•••• ••• 4567",ig:"@mariaforwilbea"}],3:["jocruz",{no:"YUNI-0003",name:"Jo C•••",nick:"Jo",email:"j•••@gmail.com",mobile:"•••• ••• 1234",ig:"@jocruz"}]};
+const make=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+/* i is 0 for the person registering, 1 to 4 for companions */
+function member(i,box){const lead=!i,m=MB[i]=MB[i]||{k:"",rec:null,own:false};box.replaceChildren();
+ box.append(make("span","lb",lead?"Are you an official Yuni?":"Is this person an official Yuni?"));
+ const yn=make("div","yn");yn.setAttribute("role","group");yn.setAttribute("aria-label",lead?"Are you an official Yuni?":`Is person ${i+1} an official Yuni?`);
+ [["id","Yes, with ID"],["forgot",lead?"Forgot my ID":"Forgot the ID"],["no","Not yet"]].forEach(([k,t])=>{const b=make("button","",t);b.type="button";b.setAttribute("aria-pressed",m.k===k);b.onclick=()=>{if(m.k===k)return;if(m.rec)wipe(i);m.k=k;m.rec=null;m.own=false;member(i,box);const f=box.querySelector("input");if(f)f.focus({preventScroll:true})};yn.append(b)});box.append(yn);
+ if(m.k==="id"&&!m.rec){const d=make("div","idb"),two=make("div","two"),mk=(l,ph,max,id)=>{const f=make("div","f"),la=make("label","",l),n=make("input");n.type="text";n.placeholder=ph;n.maxLength=max;n.autocomplete="off";n.id=`${id}m${i}`;la.htmlFor=n.id;f.append(la);if(id==="y"){n.inputMode="numeric";const w=make("div","idp");w.append(make("span","","YUNI-"),n);f.append(w)}else{n.setAttribute("autocapitalize","none");f.append(n)}two.append(f);return n},a=mk("Yuni ID","0001",9,"y"),z=mk("Instagram","@username",40,"g");
+  const hint=make("small","soft",PREVIEW?`Preview: try ${lead?"2 and @mariaforwilbea":"3 and @jocruz"}.`:lead?"Use the Instagram username in your membership.":"Use the Instagram username in their membership.");hint.style.cssText="display:block;margin:0 0 12px;font-size:14px";
+  const go=make("button","btn",lead?"Fill in my details":"Find them");go.type="button";const er=make("div","err");er.hidden=true;er.setAttribute("role","alert");d.append(two,hint,go,er);box.append(d);
+  const find=async()=>{const id=a.value.replace(/\D/g,""),ig=z.value.trim().replace(/^.*instagram\.com\//i,"").replace(/[@\s/]/g,"").replace(/\?.*$/,"").toLowerCase(),no=t=>{er.textContent=t;er.hidden=false};er.hidden=true;if(!+id||ig.length<2)return no("Enter the Yuni ID and the Instagram username.");
+   if(MB.some((q,j)=>j!==i&&j<qty&&q&&q.rec&&+q.rec.no.replace(/\D/g,"")===+id))return no("This Yuni ID is already in your group.");
+   go.disabled=true;go.textContent="Looking…";let q;try{if(PREVIEW){await new Promise(x=>setTimeout(x,500));const y=DEMOS[+id];q=y&&y[0]===ig?{ok:true,...y[1]}:{ok:false}}else q=await(await fetch(WEB_APP_LINK,{method:"POST",body:JSON.stringify({action:"member",rid,id,ig})})).json()}catch(e){q={ok:false,net:true}}
+   go.disabled=false;go.textContent=lead?"Fill in my details":"Find them";if(MB[i]!==m||m.k!=="id")return;
+   if(!q.ok)return no(q.net?"We couldn’t check it. Look at your internet, then try again.":q.error||"We couldn’t find a match. Check both, or choose the option for a forgotten ID.");
+   m.rec=q;m.id=id;m.ig=ig;put(i);member(i,box);calc()};go.onclick=find;[a,z].forEach(n=>n.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();find()}})}
+ if(m.rec){const d=make("div","found");d.append(make("b","",lead?`Welcome back, Yuni ${m.rec.nick}!`:`Found Yuni ${m.rec.nick}!`),`${m.rec.no}. `+(lead?(m.own?"We’ll use the email and number you type below for this event.":"We filled in your details. Part of them is hidden to keep you safe."):"We filled in their name."));
+  if(lead&&!m.own){const c=make("button","","Use different email and/or number");c.type="button";c.onclick=()=>{m.own=true;["email","mobile"].forEach(k=>{$(k).readOnly=false;$(k).value=""});member(0,box);$("email").focus()};d.append(document.createElement("br"),c)}box.append(d)}
+ else if(m.k==="forgot"){const d=make("div","found",lead?"No worries! Fill this in, and we’ll look for your record. Use the same email and mobile number as your membership.":"No worries! Type their full name, and we’ll check our records.");box.append(d)}
+ if(lead)$("meF").hidden=!(m.k==="forgot"||m.k==="no"||m.rec);else box.nextElementSibling.hidden=!(m.k==="forgot"||m.k==="no"||m.rec)}
+const inp=i=>i?[["name",$("p"+(i+1))]]:FORM.map(k=>[k,$(k)]);
+function put(i){inp(i).forEach(([k,e])=>{e.value=MB[i].rec[k];e.readOnly=true;e.classList.remove("bad");const x=e.parentNode.querySelector(".err");if(x)x.remove()});if(!i)$("nick").oninput()}
+function wipe(i){inp(i).forEach(([k,e])=>{e.readOnly=false;e.value=""});if(!i)$("nick").oninput()}
 let PK={},cur=0,taken=new Set(),ends=0,seq=0;
 const seatsOn=()=>!!(S.seats&&S.seats.map&&S.seats.map.length);
-const guests=()=>[{name:$("name").value.trim(),opt:opt()},...mates().map(m=>({name:m.querySelector("input").value.trim(),opt:m.dataset.o}))].map((g,i)=>({...g,seat:seatsOn()&&g.opt!=="NE"&&PK[i]||""}));
+const guests=()=>[{name:$("name").value.trim(),opt:opt()},...mates().map(m=>({name:m.querySelector(":scope>.f input").value.trim(),opt:m.dataset.o}))].map((g,i)=>({...g,seat:seatsOn()&&g.opt!=="NE"&&PK[i]||""}));
 const watching=()=>guests().map((g,i)=>({...g,i})).filter(g=>g.opt&&g.opt!=="NE");
 const say2=m=>{$("e-seat").textContent=m;$("e-seat").hidden=!m};
 /* seat map */
@@ -339,7 +376,7 @@ function load(x){S=Object.assign(S,x);if(S.seats){taken=new Set(S.seats.taken);O
 const cost=()=>guests().reduce((t,g)=>t+(S.prices[g.opt]||0),0)+gift;
 function row(k,sub,v){const w=document.createElement("div"),t=document.createElement("dt"),e=document.createElement("dd");t.textContent=k;if(sub){const q=document.createElement("span");q.textContent=sub;t.append(q)}e.textContent=v;w.append(t,e);return w}
 function calc(){const o=opt();$("sameT").textContent=SHORT[o]||"";
- mates().forEach(m=>{if(!m.dataset.own)m.dataset.o=o||"";m.querySelectorAll("button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.o===m.dataset.o);b.disabled=!!S.full[b.dataset.o];b.querySelector("span").textContent=peso(S.prices[b.dataset.o])})});
+ mates().forEach(m=>{if(!m.dataset.own)m.dataset.o=o||"";m.querySelectorAll(".mini button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.o===m.dataset.o);b.disabled=!!S.full[b.dataset.o];b.querySelector("span").textContent=peso(S.prices[b.dataset.o])})});
  const T=cost(),L=guests().map((g,i)=>grp?row(g.name||(i?`Person ${i+1}`:"You"),NAMES[g.opt]||"No ticket yet",g.opt?peso(S.prices[g.opt]):""):row(NAMES[g.opt],"",g.opt?peso(S.prices[g.opt]):""));
  $("sum").replaceChildren(...(o||grp?L:[row("Choose a ticket first","","")]),...(gift?[row("Yuni-Fund donation","",peso(gift))]:[]));$("total").textContent=o?peso(T):"";$("amt").textContent=o?peso(T):"the total above";$("slots").textContent=over();$("slots").hidden=!over();seats();return T}
 function over(){if(proof)return"";const l=S.left||{},G=guests(),n=k=>G.filter(g=>g.opt&&g.opt!==k).length,m=[];if(l.BS!=null&&n("NE")>l.BS)m.push(l.BS?`${l.BS} for the movie`:"no more for the movie");if(l.NE!=null&&n("BS")>l.NE)m.push(l.NE?`${l.NE} for the party`:"no more for the party");return m.length?`Please don’t pay yet. Slots left: ${m.join(", ")}. Change a ticket or your group size to continue.`:""}
@@ -350,7 +387,7 @@ $("other").onchange=()=>{if(gift%50)near()};
 
 function pay(){$("qrImg").src=QR[bank];$("qrImg").alt=`${bank} QR code for WB United`;$("qrDl").href=QR[bank];$("qrDl").download=`WB United ${bank} QR.png`;document.querySelectorAll("#banks button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.b===bank))}
 function people(d){gq=Math.min(5,Math.max(2,gq+d));qty=grp?gq:1;$("qty").textContent=gq;$("minus").disabled=gq===2;$("plus").disabled=gq===5;const c=$("comp");while(c.children.length>gq-1)c.lastChild.remove();
- while(c.children.length<gq-1){const i=c.children.length+2,f=document.createElement("div");f.className="mate";f.innerHTML=`<div class="f"><label for="p${i}">Full name of person ${i}</label><input type="text" id="p${i}" maxlength="80" autocomplete="off"></div><div class="mini" role="group" aria-label="Ticket for person ${i}">`+["BS","NE","BOTH"].map(o=>`<button type="button" data-o="${o}" style="--bk:${BG[o]}">${SHORT[o]}<span></span></button>`).join("")+"</div>";c.append(f)}calc()}
+ while(c.children.length<gq-1){const i=c.children.length+2,f=document.createElement("div");f.className="mate";f.innerHTML=`<h3 style="font-size:26px;margin-bottom:12px">Person ${i}</h3><div class="mb"></div><div class="f" hidden><label for="p${i}">Full name of person ${i}</label><input type="text" id="p${i}" maxlength="80" autocomplete="off"></div><div class="mini" role="group" aria-label="Ticket for person ${i}">`+["BS","NE","BOTH"].map(o=>`<button type="button" data-o="${o}" style="--bk:${BG[o]}">${SHORT[o]}<span></span></button>`).join("")+"</div>";c.append(f);MB[i-1]=null;member(i-1,f.querySelector(".mb"))}calc()}
 function party(g){grp=g;document.querySelectorAll("#who button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.w==="group")===g));$("many").hidden=$("grpCard").hidden=$("grpTip").hidden=!g;people(0);paint()}
 $("who").onclick=e=>{const b=e.target.closest("button");if(b)party(b.dataset.w==="group")};
 $("comp").onclick=e=>{const b=e.target.closest(".mini button");if(b){const m=b.closest(".mate");m.dataset.o=b.dataset.o;m.dataset.own=1;const x=m.querySelector(".mini+.err");if(x)x.remove();calc()}};
@@ -358,7 +395,7 @@ $("comp").addEventListener("input",calc);$("name").addEventListener("input",calc
 const YS={NE:"See you at six! Come hungry.",BS:"Let’s scream for Bea! I’ll hold your hand.",BOTH:"The whole day with me? Best choice!"};
 $("tix").onchange=()=>{clear("opt");fresh(5);$("ysay").textContent=YS[opt()]||"";$("yimg").src=Y[YP[opt()]];$("open").hidden=!(S.open||PREVIEW);calc()};$("minus").onclick=()=>people(-1);$("plus").onclick=()=>people(1);
 $("banks").onclick=e=>{const x=e.target.closest("button");if(x){bank=x.dataset.b;pay()}};
-$("nick").oninput=()=>$("nickPrev").textContent=$("nick").value.trim()?`Hi, Yuni ${$("nick").value.trim()}!`:"This is how we’ll greet you.";
+$("nick").oninput=()=>$("nickPrev").textContent=$("nick").value.trim()?`Hi, Yuni ${$("nick").value.trim()}!`:"Our greeting for you";
 const CK=["c1","c2","c3","c4"],ticked=()=>CK.every(k=>$(k).checked);CK.forEach(k=>$(k).onchange=()=>{if(ticked())clear("ck")});
 $("proof").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{proof=await shrink(f);$("pv").src=proof;$("pv").hidden=false;$("upT").textContent="Tap to change it";clear("proof")}catch(x){proof=null;show("proof","That file couldn’t be opened. Add a screenshot or photo instead.")}};
 function shrink(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const k=Math.min(1,1400/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.82))};i.onerror=()=>{URL.revokeObjectURL(u);no()};i.src=u})}
@@ -366,9 +403,9 @@ function show(k,m){const e=$("e-"+k);e.textContent=m;e.hidden=false;if(k==="proo
 function clear(k){$("e-"+k).hidden=true;if(k==="proof")$("up").classList.remove("bad")}
 function bad(id,m){const i=$(id);i.classList.add("bad");i.setAttribute("aria-invalid","true");let e=i.parentNode.querySelector(".err");if(!e){e=document.createElement("div");e.className="err";i.after(e)}e.textContent=m;return i}
 document.addEventListener("input",e=>{if(e.target.classList.contains("bad")){e.target.classList.remove("bad");e.target.removeAttribute("aria-invalid");const x=e.target.parentNode.querySelector(".err");if(x)x.remove()}});
-function finish(d,code){const G=d.guests,mix=G.some(g=>g.opt!==G[0].opt),mv=G.filter(g=>g.opt!=="NE").length,pt=G.filter(g=>g.opt!=="BS").length,o=mv&&pt?"BOTH":mv?"BS":"NE",rows=[["Date",["Saturday, January 16, 2027"]]],c=n=>mix?` (${n} ${n>1?"guests":"guest"})`:"";
+function finish(d,code){const G=d.guests,ID=d.ids||[],tagId=i=>ID[i]?ID[i]==="check"?"Member, we’ll check the ID":ID[i]:"",mix=G.some(g=>g.opt!==G[0].opt),mv=G.filter(g=>g.opt!=="NE").length,pt=G.filter(g=>g.opt!=="BS").length,o=mv&&pt?"BOTH":mv?"BS":"NE",rows=[["Date",["Saturday, January 16, 2027"]]],c=n=>mix?` (${n} ${n>1?"guests":"guest"})`:"";
  if(mv)rows.push(["Movie",[NAMES.BS+c(mv),S.bsWhen,S.bsWhere]]);if(pt)rows.push(["Party",[NAMES.NE+c(pt),S.neWhen,S.neWhere]]);
- rows.push(mix||(G.length>1&&G.some(g=>g.seat))?[G.length+" guests",G.map(g=>`${g.name}: ${mix?SHORT[g.opt]:""}${mix&&g.seat?", ":""}${g.seat?"seat "+g.seat:""}`)]:[G.length>1?G.length+" guests":"Guest",[G.map(g=>g.name).join(", ")].concat(G.length===1&&G[0].seat?["Movie seat "+G[0].seat]:[])]);
+ rows.push(G.length>1?[G.length+" guests",G.map((g,i)=>`${g.name}`+(()=>{const x=[mix?SHORT[g.opt]:"",g.seat?"seat "+g.seat:"",tagId(i)].filter(Boolean).join(", ");return x?": "+x:""})())]:["Guest",[G[0].name].concat(tagId(0)?[(/^YUNI/.test(ID[0])?"Yuni ID: ":"")+tagId(0)]:[],G[0].seat?["Movie seat "+G[0].seat]:[])]);
  rows.push(["Total",[`${peso(d.total)} through ${d.bank}`].concat(d.gift?[`Includes ${peso(d.gift)} for the Yuni-Fund 🌈`]:[])]);
  rows.push(["Sent",[new Date().toLocaleString("en-US",{timeZone:"Asia/Manila",month:"long",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}),"Waiting for payment check"]]);
  $("sumup").replaceChildren(...rows.map(([k,v])=>{const w=document.createElement("div"),t=document.createElement("dt"),e=document.createElement("dd");t.textContent=k;v.forEach((x,i)=>{if(i){const q=document.createElement("span");q.textContent=x;e.append(q)}else e.append(x)});w.append(t,e);return w}));
@@ -379,15 +416,29 @@ function fit(){const p=$("pass");if($("done").hidden||p.hidden)return;p.style.zo
 addEventListener("resize",fit);
 let unsaved=false;addEventListener("beforeunload",e=>{if(unsaved){e.preventDefault();e.returnValue=""}});
 function proofView(on){$("pass").hidden=$("saved").hidden=!on;$("bye").hidden=on;scrollTo(0,0);if(on)fit();else $("byeH").focus({preventScroll:true})}
-$("saved").onclick=()=>{unsaved=false;proofView(false)};$("again").onclick=()=>proofView(true);$("home").onclick=()=>{try{sessionStorage.setItem("era","1")}catch(e){}history.replaceState(null,"",location.pathname+location.search);location.reload()};
+$("saved").onclick=()=>{unsaved=false;proofView(false);invite()};
+/* invitation to become an official Yuni, only after the screenshot */
+let AFTER=null,asked=false;const shut=()=>{$("inv").hidden=true;$("byeH").focus({preventScroll:true})};
+function invite(){const a=AFTER;if(!a||!a.on)return;const w=a.pals,n=w.length,li=n>1?w.slice(0,-1).join(", ")+" and "+w[n-1]:w[0];$("pals").hidden=!n;
+ if(n){$("palsT").replaceChildren(make("b","",`Psst! ${li} ${n>1?"aren’t official Yunis":"isn’t an official Yuni"} yet.`),document.createElement("br"),`Send ${n>1?"them":li.split(" ")[0]} this link so your whole bearkada can have a Yuni-verse Passport. It’s free!`)}
+ if(a.lead&&!asked){asked=true;ask()}}
+const pop=(y,h,t,b,n,yes,no)=>{$("invI").src=Y[y];$("invH").textContent=h;$("invT").textContent=t;$("invY").textContent=b;$("invN").textContent=n;$("invY").onclick=yes;$("invN").onclick=no;$("inv").hidden=false;$("inv").querySelector(".bx").focus({preventScroll:true})};
+function ask(){pop("HI",`One more thing, Yuni ${AFTER.d.nick}!`,"You’ve claimed your spot. Now, how about a place in the family? Become an official Yuni and get your very own Yuni-verse Passport. It’s free, and we’ll carry over what you typed here.","Yes, make it official!","Maybe later",goJoin,later)}
+function later(){pop("KILIG","No pressure! But just so you know…","Some of our happenings may be for members only, and Yuni is terrible at keeping quiet about how fun they were. We’d hate for you to get your kilig secondhand!","Okay, sign me up!","I’ll risk it for now",goJoin,shut)}
+function goJoin(){if(PREVIEW){pop("LOVE","This opens the membership form",`With these already filled in: ${FORM.map(k=>AFTER.d[k]).join(", ")}. They only answer the rest.`,"Got it","Back",shut,ask);return}
+ try{sessionStorage.setItem("yuni-from-era",JSON.stringify(FORM.reduce((o,k)=>(o[k]=AFTER.d[k],o),{})))}catch(e){}location.href=JOIN}
+$("inv").onkeydown=e=>{if(e.key==="Escape")shut()};
+$("palsB").onclick=async()=>{const b=$("palsB");try{await navigator.clipboard.writeText(JOIN);b.textContent="Copied! Now send it to them"}catch(e){b.textContent=JOIN.replace("https://","").replace(/\/$/,"")}};$("again").onclick=()=>proofView(true);$("home").onclick=()=>{try{sessionStorage.setItem("era","1")}catch(e){}history.replaceState(null,"",location.pathname+location.search);location.reload()};
 $("form").onsubmit=async ev=>{ev.preventDefault();if(busy)return;$("fail").hidden=true;let first=null;const mark=x=>first=first||x,v=i=>$(i).value.trim();
  if(!opt()){show("opt","Choose one option to continue.");mark($("tix"))}
+ const lk=MB[0]&&MB[0].rec;const noK=i=>{const box=i?mates()[i-1].querySelector(".mb"):$("meBox"),m=MB[i];if(m.k&&(m.k!=="id"||m.rec))return false;let x=box.querySelector(":scope>.err");if(!x){x=make("div","err");x.style.margin="-8px 0 20px";box.append(x)}x.textContent=m.k?"Tap the button above to find the record, or choose another option.":"Choose one.";mark(box);return true};
+ if(noK(0)){}else{
  if(v("name").length<3)mark(bad("name","Enter your full name."));
  if(!v("nick"))mark(bad("nick","Enter a nickname."));
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("email")))mark(bad("email","Enter a working email, like name@gmail.com."));
- if(v("mobile").replace(/\D/g,"").length<10)mark(bad("mobile","Enter your complete mobile number."));
- if(v("ig").replace("@","").length<2)mark(bad("ig","Enter your Instagram handle."));
- mates().forEach((m,k)=>{const id="p"+(k+2);if(v(id).length<3)mark(bad(id,"Enter this person’s full name."));if(!SHORT[m.dataset.o]||S.full[m.dataset.o]){let x=m.querySelector(".mini+.err");if(!x){x=document.createElement("div");x.className="err";x.style.marginBottom="20px";m.querySelector(".mini").after(x)}x.textContent="Choose a ticket for this person.";mark(m.querySelector(".mini"))}});
+ if(!$("email").readOnly&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("email")))mark(bad("email","Enter a working email, like name@gmail.com."));
+ if(!$("mobile").readOnly&&v("mobile").replace(/\D/g,"").length<10)mark(bad("mobile","Enter your complete mobile number."));
+ if(v("ig").replace("@","").length<2)mark(bad("ig","Enter your Instagram handle."))}
+ mates().forEach((m,k)=>{const id="p"+(k+2);if(!noK(k+1)&&v(id).length<3)mark(bad(id,"Enter this person’s full name."));if(!SHORT[m.dataset.o]||S.full[m.dataset.o]){let x=m.querySelector(".mini+.err");if(!x){x=document.createElement("div");x.className="err";x.style.marginBottom="20px";m.querySelector(".mini").after(x)}x.textContent="Choose a ticket for this person.";mark(m.querySelector(".mini"))}});
  if(qty>1){const d=x=>x.replace(/\D/g,"").slice(-10);
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("bEmail")))mark(bad("bEmail","Enter a working backup email."));else if(v("bEmail").toLowerCase()===v("email").toLowerCase())mark(bad("bEmail","Use a different email from yours."));
   if(v("bMobile").replace(/\D/g,"").length<10)mark(bad("bMobile","Enter a complete backup number."));else if(d(v("bMobile"))===d(v("mobile")))mark(bad("bMobile","Use a different number from yours."))}
@@ -397,16 +448,16 @@ $("form").onsubmit=async ev=>{ev.preventDefault();if(busy)return;$("fail").hidde
  if(!proof){show("proof","Add a screenshot of your receipt.");mark($("up"))}
  if(!ticked()){show("ck","Tick all the boxes to continue.");mark($("c1").parentNode)}else clear("ck");
  if(first){first.scrollIntoView({block:"center"});if(first.focus)first.focus({preventScroll:true});return}
- const data={rid,opt:opt(),name:v("name"),nick:v("nick"),email:v("email"),mobile:v("mobile"),ig:v("ig"),qty,guests:guests(),bank,bEmail:qty>1?v("bEmail"):"",bMobile:qty>1?v("bMobile"):"",gift,total:calc(),proof,website:v("website")};
+ const data={rid,opt:opt(),name:v("name"),nick:v("nick"),email:v("email"),mobile:v("mobile"),ig:v("ig"),qty,guests:guests(),bank,members:MB.slice(0,qty).map(m=>({k:m.k,id:m.rec?m.id:"",ig:m.rec?m.ig:"",own:!!m.own})),bEmail:qty>1?v("bEmail"):"",bMobile:qty>1?v("bMobile"):"",gift,total:calc(),proof,website:v("website")};
  busy=true;$("send").disabled=true;$("send").textContent="Sending…";
- try{let r;if(PREVIEW){await new Promise(x=>setTimeout(x,500));r={ok:true,code:"PREVIEW"}}else r=await(await fetch(WEB_APP_LINK,{method:"POST",body:JSON.stringify(data)})).json();
+ try{let r;if(PREVIEW){await new Promise(x=>setTimeout(x,500));r={ok:true,code:"PREVIEW",join:true,ids:MB.slice(0,qty).map((m,i)=>m.rec?m.rec.no:m.k==="forgot"?(i?"check":"YUNI-0002"):"")}}else r=await(await fetch(WEB_APP_LINK,{method:"POST",body:JSON.stringify(data)})).json();
   if(!r.ok&&r.reseat){taken=new Set(r.taken);if(!lost())PK={};seats();$("seatCard").scrollIntoView({block:"start"})}
   if(!r.ok)throw Object.assign(new Error(r.error),{known:true});
-  finish(data,r.code);$("main").hidden=true;$("done").hidden=false;document.querySelector("footer").hidden=true;$("note").hidden=true;fit();scrollTo(0,0);$("done").focus()
+  data.ids=r.ids;AFTER={on:!!r.join,d:data,lead:data.members[0].k==="no"&&!(r.ids||[])[0],pals:data.guests.filter((g,i)=>i&&data.members[i].k==="no"&&!(r.ids||[])[i]).map(g=>g.name)};finish(data,r.code);$("main").hidden=true;$("done").hidden=false;document.querySelector("footer").hidden=true;$("note").hidden=true;fit();scrollTo(0,0);$("done").focus()
  }catch(x){$("fail").textContent=x.known?x.message:"Your registration wasn’t confirmed. Check your internet, then press the button again. Don’t send another payment.";$("fail").hidden=false}
  busy=false;$("send").disabled=false;$("send").textContent="Send my registration"};
 if(DEMO&&PREVIEW){const R="ABCDEF".split("");S.seats={map:R.map(a=>[1,2,3,4,0,5,6,7,8].map(n=>n?a+n:"")),taken:["C3","C4","C5","D4","D5","D6","E1","E2","B7"]};taken=new Set(S.seats.taken)}
-people(0);pay();paint();
+member(0,$("meBox"));people(0);pay();paint();
 if(WEB_APP_LINK){const say=(h,m)=>{$("closedH").textContent=h;$("closedMsg").textContent=m};say("One moment","We’re checking if registration is open.");
 fetch(WEB_APP_LINK).then(r=>r.json()).then(d=>{if(!d||!d.ok)throw 0;$("closedH").textContent="Registration opens soon";load(d.settings)}).catch(()=>say("We couldn’t load the form","Check your internet, then refresh this page. If it still won’t load, message @wilbeaunited on Instagram."))}
 </script>
